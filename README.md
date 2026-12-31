@@ -4,10 +4,10 @@ A clean, responsive task manager for **Mobile** and **Desktop**, built with zero
 
 ## Downloads
 
-| Platform | File | Notes |
-| --- | --- | --- |
-| **Android** | [`releases/Taskmaster.apk`](releases/Taskmaster.apk) | Signed APK (Android 7.0+). Self-contained with on-device SQLite storage and PBKDF2 password hashing. |
-| **Windows (x64)** | [`releases/Taskmaster.exe`](releases/Taskmaster.exe) | Portable Electron desktop build (double-click to run). Runs the embedded Taskmaster server locally with SQLite storage in `%APPDATA%\Taskmaster`. |
+| Platform | Download | File | Notes |
+| --- | --- | --- | --- |
+| **Android** | [Download Taskmaster.apk](https://github.com/dheepankarthik/Taskmaster/raw/main/releases/Taskmaster.apk) | `releases/Taskmaster.apk` | Signed APK (Android 7.0+). Self-contained with on-device SQLite storage and PBKDF2 password hashing. |
+| **Windows (x64)** | [Download Taskmaster.exe](https://github.com/dheepankarthik/Taskmaster/raw/main/releases/Taskmaster.exe) | `releases/Taskmaster.exe` | Portable Electron desktop build (double-click to run). Runs the embedded Taskmaster server locally with SQLite storage in `%APPDATA%\Taskmaster`. |
 
 > Note: Both binaries are unsigned/self-signed for local distribution, so Windows SmartScreen or Android's "Install unknown apps" prompt may ask for confirmation on first run.
 
