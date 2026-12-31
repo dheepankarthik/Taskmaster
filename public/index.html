@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta name="description" content="Taskmaster — a clean, fast task manager for mobile and desktop." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Taskmaster" />
+    <title>Taskmaster</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="loading-screen" class="loading-screen" aria-live="polite">
+      <div class="brand-mark brand-mark--lg" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M9 16.5L13.8 21.3L23 11" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Auth View -->
+    <section id="auth-view" class="auth-view" hidden>
+      <div class="auth-topbar">
+        <button id="auth-theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+
+      <main class="auth-card">
+        <div class="auth-header">
+          <div class="brand-mark brand-mark--lg" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M9 16.5L13.8 21.3L23 11" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h1 class="auth-title">Taskmaster</h1>
+          <p id="auth-subtitle" class="auth-subtitle">Sign in to keep your tasks in sync on mobile and desktop.</p>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Authentication mode">
+          <button id="tab-login" class="segmented-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="auth-form">
+            Log in
+          </button>
+          <button id="tab-register" class="segmented-btn" type="button" role="tab" aria-selected="false" aria-controls="auth-form">
+            Create account
+          </button>
+        </div>
+
+        <form id="auth-form" class="auth-form" novalidate>
+          <div id="name-field" class="field" hidden>
+            <label for="auth-name">Name</label>
+            <input id="auth-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Alex Rivera" />
+          </div>
+
+          <div class="field">
+            <label for="auth-email">Email</label>
+            <input id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" />
+          </div>
+
+          <div class="field">
+            <label for="auth-password">Password</label>
+            <div class="password-wrap">
+              <input id="auth-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password" />
+              <button id="password-toggle" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              </button>
+            </div>
+            <p id="password-hint" class="field-hint" hidden>At least 8 characters.</p>
+          </div>
+
+          <p id="auth-error" class="form-error" role="alert" hidden></p>
+
+          <button id="auth-submit" class="btn btn-primary btn-block" type="submit">
+            <span class="btn-label">Log in</span>
+          </button>
+        </form>
+      </main>
+    </section>
+
+    <!-- App View -->
+    <div id="app-view" class="app-shell" hidden>
+      <!-- Desktop Sidebar -->
+      <aside class="sidebar" aria-label="Taskmaster navigation">
+        <div class="sidebar-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M9 16.5L13.8 21.3L23 11" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <span class="brand-name">Taskmaster</span>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-ring-wrap" aria-hidden="true">
+            <svg class="progress-ring" viewBox="0 0 44 44">
+              <circle class="progress-ring-bg" cx="22" cy="22" r="18" />
+              <circle id="sidebar-progress-circle" class="progress-ring-fill" cx="22" cy="22" r="18" />
+            </svg>
+            <span id="sidebar-progress-pct" class="progress-ring-text">0%</span>
+          </div>
+          <div class="progress-meta">
+            <div class="progress-title">Progress</div>
+            <div id="sidebar-progress-label" class="progress-sub">No tasks yet</div>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Filter tasks">
+          <button class="nav-item is-active" type="button" data-filter="all">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <path d="M8 10h8M8 14h5" />
+            </svg>
+            <span>All tasks</span>
+            <span id="count-all" class="nav-badge">0</span>
+          </button>
+          <button class="nav-item" type="button" data-filter="active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" />
+            </svg>
+            <span>Active</span>
+            <span id="count-active" class="nav-badge">0</span>
+          </button>
+          <button class="nav-item" type="button" data-filter="completed">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            <span>Completed</span>
+            <span id="count-completed" class="nav-badge">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-card">
+            <div id="user-avatar" class="user-avatar" aria-hidden="true">U</div>
+            <div class="user-meta">
+              <div id="user-name" class="user-name">User</div>
+              <div id="user-email" class="user-email">user@example.com</div>
+            </div>
+          </div>
+          <div class="sidebar-actions">
+            <button id="app-theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </button>
+            <button id="logout-btn" class="btn btn-ghost btn-sm" type="button">Log out</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Mobile Header -->
+      <header class="mobile-header">
+        <div class="mobile-header-left">
+          <div class="brand-mark brand-mark--sm" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M9 16.5L13.8 21.3L23 11" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <span class="brand-name">Taskmaster</span>
+        </div>
+        <div class="mobile-header-right">
+          <span id="mobile-progress-pill" class="progress-pill">0/0</span>
+          <button id="mobile-theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button id="mobile-account-btn" class="avatar-btn" type="button" aria-label="Account menu" aria-expanded="false" aria-controls="account-popover">
+            <span id="mobile-user-avatar">U</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Account Popover -->
+      <div id="account-popover" class="account-popover" hidden>
+        <div class="popover-user">
+          <div id="popover-name" class="user-name">User</div>
+          <div id="popover-email" class="user-email">user@example.com</div>
+        </div>
+        <button id="mobile-logout-btn" class="btn btn-danger-ghost btn-block" type="button">Log out</button>
+      </div>
+
+      <!-- Main Workspace -->
+      <main class="workspace">
+        <div class="workspace-inner">
+          <div class="workspace-header">
+            <div>
+              <h1 id="workspace-title" class="workspace-title">All tasks</h1>
+              <p id="workspace-date" class="workspace-date"></p>
+            </div>
+            <button id="clear-completed-btn" class="btn btn-ghost btn-sm" type="button" hidden>
+              Clear completed
+            </button>
+          </div>
+
+          <!-- Mobile Filter Tabs -->
+          <div class="mobile-filters" role="tablist" aria-label="Filter tasks">
+            <button class="filter-pill is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+              All <span id="m-count-all">0</span>
+            </button>
+            <button class="filter-pill" type="button" data-filter="active" role="tab" aria-selected="false">
+              Active <span id="m-count-active">0</span>
+            </button>
+            <button class="filter-pill" type="button" data-filter="completed" role="tab" aria-selected="false">
+              Completed <span id="m-count-completed">0</span>
+            </button>
+          </div>
+
+          <!-- Desktop Progress Bar -->
+          <div class="progress-bar-track" aria-hidden="true">
+            <div id="workspace-progress-bar" class="progress-bar-fill"></div>
+          </div>
+
+          <!-- Task Composer (sticky bottom on mobile, inline top on desktop) -->
+          <form id="task-form" class="task-composer" autocomplete="off">
+            <div class="composer-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </div>
+            <input
+              id="task-input"
+              class="composer-input"
+              type="text"
+              maxlength="200"
+              placeholder="Enter a task…"
+              aria-label="New task name"
+            />
+            <button id="task-submit" class="btn btn-primary composer-btn" type="submit">
+              Add task
+            </button>
+          </form>
+
+          <!-- Task List -->
+          <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="8" y="8" width="32" height="32" rx="10" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4" />
+                <path d="M17 24.5L22 29.5L31.5 19" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h2 id="empty-title" class="empty-title">No tasks yet</h2>
+            <p id="empty-subtitle" class="empty-subtitle">Type a task above to create your first checklist item.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <div id="sr-announcer" class="sr-only" aria-live="polite"></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
