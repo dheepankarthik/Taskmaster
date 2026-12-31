@@ -1,5 +1,10 @@
 node_modules/
+electron/node_modules/
+electron/app/
 data/
+dist/
+build-android/
+android/taskmaster.jks
 *.db
 *.db-shm
 *.db-wal

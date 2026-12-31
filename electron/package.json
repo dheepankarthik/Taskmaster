@@ -1,0 +1,50 @@
+{
+  "name": "taskmaster-desktop",
+  "version": "1.0.0",
+  "description": "Taskmaster desktop application",
+  "author": "Dheepan Karthik A",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "prepare-app": "node prepare.mjs",
+    "start": "node prepare.mjs && electron .",
+    "build:win": "node prepare.mjs && electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.taskmaster.app",
+    "productName": "Taskmaster",
+    "compression": "maximum",
+    "electronLanguages": [
+      "en-US"
+    ],
+    "directories": {
+      "output": "../dist"
+    },
+    "files": [
+      "main.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Taskmaster.exe",
+      "icon": "../public/icon-512.png",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "Taskmaster.exe"
+    }
+  }
+}
